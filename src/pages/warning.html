@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Warning - SecureSurf</title>
+  <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+  <div class="container" id="warning-container">
+    <div class="header">
+      <h1 id="warning-title">Warning</h1>
+      <p id="warning-subtitle">This website has been flagged.</p>
+    </div>
+    
+    <div class="details-box">
+      <p><strong>Domain:</strong> <span id="domain-name">...</span></p>
+      <p><strong>Reason:</strong> <span id="reason-text">...</span></p>
+    </div>
+
+    <div class="indicators" id="indicators-container" style="display: none;">
+      <h3>Detected Indicators:</h3>
+      <ul id="indicators-list"></ul>
+    </div>
+    
+    <div class="actions">
+      <button id="btn-back" class="btn btn-primary">Return to Safety</button>
+      <button id="btn-continue" class="btn btn-secondary">Continue Anyway (Not Recommended)</button>
+      <button id="btn-allow" class="btn btn-outline">Always Allow Domain</button>
+    </div>
+  </div>
+  <script type="module" src="warning.js"></script>
+</body>
+</html>
+

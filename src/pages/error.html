@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Connection Error - SecureSurf</title>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .container { background: #1e1e1e; padding: 40px; border-radius: 8px; max-width: 600px; border-top: 6px solid #f57c00; }
+    h1 { margin-top: 0; color: #f57c00; }
+    .diagnostic { background: #111; padding: 15px; border-radius: 4px; color: #bbb; margin: 20px 0; }
+    button { padding: 10px 15px; background: #555; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Page Failed to Load</h1>
+    <p>SecureSurf detected a connection issue while navigating.</p>
+    
+    <div class="diagnostic">
+      <strong>Likely Cause:</strong>
+      <p id="cause-text">Analyzing...</p>
+      <p style="font-size: 12px; color: #888;">Note: This may have happened because of the reason above, but cannot be guaranteed.</p>
+    </div>
+    
+    <button onclick="window.history.back()">Go Back</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error') || 'Unknown error';
+    let cause = "The browser encountered a network error.";
+    
+    if (error.includes('ERR_NAME_NOT_RESOLVED')) {
+      cause = "DNS failure. The domain does not exist or your DNS server is unreachable.";
+    } else if (error.includes('ERR_CONNECTION_REFUSED')) {
+      cause = "Connection refused. The server is unavailable or actively blocking your connection.";
+    } else if (error.includes('ERR_CERT_') || error.includes('TLS')) {
+      cause = "TLS/Certificate issue. The connection is not secure.";
+    } else if (error.includes('ERR_BLOCKED_BY_CLIENT')) {
+      cause = "The request was blocked by an extension (possibly SecureSurf's privacy rules or another adblocker).";
+    }
+    
+    document.getElementById('cause-text').innerText = `${error}\n\n${cause}`;
+  </script>
+</body>
+</html>
+

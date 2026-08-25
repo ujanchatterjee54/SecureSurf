@@ -1,0 +1,35 @@
+# Node.js dependencies (if you add npm later)
+node_modules/
+npm-debug.log
+
+# Extension Packaging
+*.crx
+*.pem
+*.zip
+_metadata/
+
+# Scratch and Temporary Files
+scratch/
+temp/
+tmp/
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+

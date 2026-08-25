@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Database Management - SecureSurf</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --text-muted: #94a3b8;
+      --accent: #3b82f6; --accent-hover: #2563eb;
+      --safe: #10b981; --unsafe: #ef4444; --border: #334155;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg); color: var(--text); margin: 0; padding: 30px;
+    }
+    h1 { margin-top: 0; font-size: 24px; font-weight: 600; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
+    
+    .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+    .tab {
+      padding: 10px 16px; background-color: var(--card); border: 1px solid var(--border); cursor: pointer; border-radius: 8px;
+      font-size: 14px; font-weight: 500; transition: all 0.2s; color: var(--text-muted);
+    }
+    .tab:hover { background-color: #334155; color: var(--text); }
+    .tab.active { background-color: var(--accent); color: white; border-color: var(--accent); }
+    
+    .toolbar, .add-form {
+      display: flex; gap: 12px; margin-bottom: 24px; align-items: center;
+      background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    input[type="text"], select {
+      padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: white;
+      font-size: 14px; transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); }
+    input[type="text"] { flex-grow: 1; }
+    
+    button {
+      padding: 10px 16px; background-color: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 14px; transition: all 0.2s ease;
+    }
+    button:hover { background-color: var(--accent-hover); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    
+    .btn-danger { background-color: rgba(239, 68, 68, 0.1); color: var(--unsafe); border: 1px solid rgba(239, 68, 68, 0.3); }
+    .btn-danger:hover { background-color: rgba(239, 68, 68, 0.2); }
+    
+    table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+    th, td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #0f172a; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: rgba(255, 255, 255, 0.02); }
+  </style>
+</head>
+<body>
+  <h1>Database Management</h1>
+  
+  <div class="tabs">
+    <div class="tab active" data-tab="user_allowed">Allowlist</div>
+    <div class="tab" data-tab="user_blocked">Blocklist</div>
+    <div class="tab" data-tab="built_in_unsafe">Built-in Unsafe</div>
+    <div class="tab" data-tab="built_in_suspicious">Built-in Suspicious</div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="search-box" placeholder="Search domains...">
+    <div style="display: flex; gap: 5px; align-items: center;">
+      <select id="export-format" style="padding: 8px; border-radius: 4px; background: #222; color: white; border: 1px solid #555;">
+        <option value="csv">CSV</option>
+        <option value="json">JSON</option>
+        <option value="txt">TXT</option>
+      </select>
+      <button id="btn-export">Export Current View</button>
+      <span id="export-msg" style="color: #F44336; margin-left: 10px; font-size: 14px;"></span>
+    </div>
+  </div>
+  
+  <div class="add-form" id="add-form">
+    <input type="text" id="input-domain" placeholder="Domain (e.g., example.com)">
+    <input type="text" id="input-reason" placeholder="Reason (Optional)">
+    <button id="btn-add">Add Domain</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Domain</th>
+        <th>Reason</th>
+        <th>Date Added</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+      <!-- Data injected here -->
+    </tbody>
+  </table>
+
+  <script type="module" src="ui.js"></script>
+</body>
+</html>
+
