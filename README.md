@@ -103,27 +103,6 @@ Instead, the user receives a warning and can decide whether to continue.
 
 ---
 
-# 🔎 URL Hover Analysis
-
-SecureSurf can analyze links before the user clicks them.
-
-When the user hovers over a link, the content script can send the destination URL to the security engine for analysis.
-
-This allows SecureSurf to identify potentially suspicious destinations before navigation occurs.
-
-The analysis can detect signals such as:
-
-- Suspicious domain structures
-- URL shorteners
-- Punycode
-- Potential impersonation
-- Suspicious subdomains
-- Other heuristic indicators
-
-This functionality is designed to provide an additional layer of protection against deceptive links.
-
----
-
 # 🔄 Redirect Detection
 
 SecureSurf tracks navigation redirects.
@@ -564,20 +543,6 @@ It:
 * Hides unwanted elements
 * Monitors dynamically generated DOM content
 * Uses `MutationObserver` to react to late-loaded elements
-
----
-
-## `src/content/hover.js`
-
-Provides link-hover analysis.
-
-It:
-
-* Detects links under the cursor
-* Debounces repeated mouse movement
-* Extracts destination URLs
-* Sends URLs to the background security engine
-* Updates security indicators when appropriate
 
 ---
 
